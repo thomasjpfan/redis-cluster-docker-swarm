@@ -23,7 +23,7 @@ slave_announce_ip=""
 
 for network_ip in $network_ips; do
 	network_ip_masked=$(echo $network_ip | cut -d '.' -f 1,2,3)
-	if [ "$network_ip_masked" == "$master_ip_masked" ]; then
+	if [ "$network_ip_masked" = "$master_ip_masked" ]; then
 		slave_announce_ip="$network_ip"
 		break
 	fi
@@ -38,4 +38,4 @@ echo "Slave ip found: $slave_announce_ip"
 
 sed -i "s/{{ SLAVE_ANNOUNCE_IP }}/$slave_announce_ip/g" /redis/redis.conf
 
-redis-server /redis/redis.conf --slaveof $master_ip $master_port
+exec redis-server /redis/redis.conf --slaveof $master_ip $master_port
